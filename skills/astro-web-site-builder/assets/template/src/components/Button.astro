@@ -1,0 +1,16 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+  size?: "md" | "sm";
+  class?: string;
+}
+const { href, variant = "primary", size = "md", class: extra = "" } = Astro.props;
+const variants = {
+  primary: "bg-accent text-on-accent font-semibold hover:brightness-110",
+  secondary: "border border-line-strong text-fg font-medium hover:bg-accent-soft",
+};
+const sizes = { md: "min-h-12 px-6 text-base", sm: "min-h-11 px-[18px] text-[15px]" };
+---
+
+<a href={href} class:list={["inline-flex items-center justify-center rounded-full text-center no-underline", variants[variant], sizes[size], extra]}><slot /></a>

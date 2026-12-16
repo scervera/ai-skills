@@ -1,0 +1,22 @@
+---
+import { CONTACT_EMAIL, FOOTER_LINKS, NAV, SITE_DESCRIPTION, SITE_NAME } from "../config";
+import Logo from "./Logo.astro";
+
+const links = [...NAV, ...FOOTER_LINKS];
+---
+
+<footer class="mt-24 border-t border-line">
+  <div class="shell flex flex-wrap justify-between gap-x-10 gap-y-10 pt-14 pb-10">
+    <div class="flex max-w-xs flex-col items-start gap-3">
+      <Logo />
+      <p class="m-0 text-[15px] leading-relaxed text-muted">{SITE_DESCRIPTION}</p>
+      {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`} class="text-[15px] break-all">{CONTACT_EMAIL}</a>}
+    </div>
+    <nav aria-label="Footer" class="text-[15px]">
+      <ul class="m-0 list-none p-0">
+        {links.map((l) => <li><a href={l.href} class="inline-block py-1.5 text-muted no-underline hover:text-fg">{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <p class="shell m-0 pb-10 text-[13px] text-subtle">© {new Date().getFullYear()} {SITE_NAME}</p>
+</footer>

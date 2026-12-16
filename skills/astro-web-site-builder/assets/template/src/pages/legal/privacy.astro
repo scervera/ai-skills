@@ -1,0 +1,24 @@
+---
+import { CONTACT_EMAIL, SITE_NAME } from "../../config";
+import Text from "../../layouts/Text.astro";
+---
+
+{/* Keep this true: every form, analytics tool, video or map added to the site belongs here. */}
+<Text title="Privacy" description="What this website collects, and what it doesn't." draft>
+  <p>This page covers the {SITE_NAME} website.</p>
+  <h2>Cookies</h2>
+  <p>
+    This site has no advertising or tracking cookies. Before launch, people with the preview password get one cookie that
+    keeps them signed in for 30 days.
+  </p>
+  <h2>Hosting</h2>
+  <p>Cloudflare hosts this site. Like any web host, it processes technical details of each visit, such as your IP address and browser, to deliver pages and keep the site secure.</p>
+  {
+    CONTACT_EMAIL && (
+      <>
+        <h2>Contact</h2>
+        <p>Questions? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      </>
+    )
+  }
+</Text>

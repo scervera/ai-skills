@@ -22,6 +22,7 @@ Each skill is one folder under `skills/` holding a `SKILL.md`. The folder name m
 | `observability` | `/observability` | Logs, errors, uptime, alerts |
 | `ai-features` | `/ai-features` | Building and evaluating LLM features |
 | `transactional-email` | `/transactional-email` | Confirmations, resets, magic links |
+| `astro-web-site-builder` | `/astro-web-site-builder` | New websites, or moving an existing one, on Astro + Cloudflare |
 
 ## Install
 

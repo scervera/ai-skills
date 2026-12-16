@@ -1,0 +1,27 @@
+---
+import { NAV, SITE_NAME } from "../config";
+import Logo from "./Logo.astro";
+
+const path = Astro.url.pathname.replace(/(\/|\.html)$/, "");
+const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
+const linkClass = "text-muted no-underline hover:text-fg aria-[current]:text-fg aria-[current]:font-medium";
+---
+
+<header class="shell flex items-center justify-between gap-6 py-5">
+  <a href="/" aria-label={`${SITE_NAME} home`} class="min-w-0 no-underline"><Logo /></a>
+  {
+    NAV.length > 0 && (
+      <>
+        <nav aria-label="Main" class="hidden gap-8 text-[15px] md:flex">
+          {NAV.map((l) => <a href={l.href} aria-current={current(l.href)} class={linkClass}>{l.label}</a>)}
+        </nav>
+        <details class="relative z-20 shrink-0 md:hidden">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center rounded-full border border-line-strong px-[18px] text-[15px] font-medium [&::-webkit-details-marker]:hidden">Menu</summary>
+          <nav aria-label="Main" class="absolute top-full right-0 mt-2 flex w-56 flex-col rounded-xl border border-line-strong bg-bg p-2 text-base shadow-2xl">
+            {NAV.map((l) => <a href={l.href} aria-current={current(l.href)} class:list={["rounded-lg px-4 py-3", linkClass]}>{l.label}</a>)}
+          </nav>
+        </details>
+      </>
+    )
+  }
+</header>

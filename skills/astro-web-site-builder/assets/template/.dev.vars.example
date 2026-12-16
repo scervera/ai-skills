@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `npm run preview` (wrangler dev). Never commit .dev.vars.
+PREVIEW_PASSWORD=change-me
+PREVIEW_COOKIE_SECRET=any-long-random-string

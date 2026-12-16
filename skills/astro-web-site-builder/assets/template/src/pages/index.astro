@@ -1,0 +1,12 @@
+---
+import PageIntro from "../components/PageIntro.astro";
+import { SITE_DESCRIPTION, SITE_NAME } from "../config";
+import Site from "../layouts/Site.astro";
+---
+
+{/* TODO(site): replace this placeholder with the home page planned in PLAN.md. */}
+<Site>
+  <PageIntro title={SITE_NAME}>
+    <p class="m-0">{SITE_DESCRIPTION}</p>
+  </PageIntro>
+</Site>

@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/*
+ * TODO(site): this is the neutral starting palette. Replace it with the palette agreed in
+ * PLAN.md, then delete this line.
+ *
+ * Design tokens. Light is the default; the dark theme follows the visitor's system setting.
+ * For a site with one theme, delete the prefers-color-scheme block and set color-scheme to
+ * that theme. Use the utilities Tailwind makes from @theme (bg-bg, text-muted, bg-accent, ...),
+ * never raw colours in pages. `npm run check:site` checks the contrast of these colours.
+ */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #17191c;
+  --muted: #4b5158;
+  --subtle: #646b73;
+  --line: rgb(23 25 28 / 0.1);
+  --line-strong: rgb(23 25 28 / 0.22);
+  --surface: #f6f7f8;
+  --accent: #2f4a6d;
+  --on-accent: #ffffff;
+  --accent-text: #2f4a6d;
+  --accent-display: #2f4a6d;
+  --accent-soft: rgb(47 74 109 / 0.07);
+  --accent-line: rgb(47 74 109 / 0.22);
+  --field: #ffffff;
+  --danger-text: #a32a1c;
+  --notice-bg: #fdf3d7;
+  --notice-fg: #5c4000;
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121416;
+    --fg: #f1f2f4;
+    --muted: #b4bac1;
+    --subtle: #8b929a;
+    --line: rgb(255 255 255 / 0.1);
+    --line-strong: rgb(255 255 255 / 0.22);
+    --surface: #1b1e21;
+    --accent: #a9c4e6;
+    --on-accent: #101820;
+    --accent-text: #a9c4e6;
+    --accent-display: #a9c4e6;
+    --accent-soft: rgb(169 196 230 / 0.1);
+    --accent-line: rgb(169 196 230 / 0.26);
+    --field: #1b1e21;
+    --danger-text: #ffb3a8;
+    --notice-bg: #2a1f05;
+    --notice-fg: #f6d98b;
+  }
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-display: var(--accent-display);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-field: var(--field);
+  --color-danger-text: var(--danger-text);
+  --color-notice-bg: var(--notice-bg);
+  --color-notice-fg: var(--notice-fg);
+}
+
+@layer base {
+  html { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  a { color: var(--accent-text); }
+  p a:not([class]), li a:not([class]), h3 + div a:not([class]) { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+/* A box that sets content apart: cards, the password form. */
+@utility panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Page width and side padding. */
+@utility shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Running text: legal pages, articles. */
+@utility prose {
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+  & h2 { margin: 2.25em 0 0.6em; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; color: var(--fg); }
+  & p { margin: 0 0 1em; }
+  & ul { margin: 0 0 1em; padding-left: 1.25em; list-style: disc; }
+  & li { margin: 0.4em 0; }
+  & strong { font-weight: 600; color: var(--fg); }
+  & a { text-decoration: underline; text-underline-offset: 3px; }
+  & ol { margin: 0 0 1em; padding-left: 1.5em; list-style: decimal; }
+  & h3 { margin: 1.75em 0 0.5em; font-size: 19px; line-height: 1.3; font-weight: 600; color: var(--fg); }
+  & img { max-width: 100%; height: auto; border-radius: var(--radius); }
+  & figcaption { margin-top: 0.5em; font-size: 14px; color: var(--subtle); }
+  & blockquote { margin: 1.5em 0; padding-left: 1em; border-left: 2px solid var(--accent-line); }
+  & pre { overflow-x: auto; padding: 1em; border-radius: var(--radius); font-size: 14px; }
+  & table { display: block; overflow-x: auto; border-collapse: collapse; }
+  & :is(th, td) { padding: 0.5em 0.75em; border-bottom: 1px solid var(--line); text-align: left; }
+}
+
+/* Motion: page cross-fades, and elements with `rise` moving up slightly as they scroll in.
+   CSS only, and off for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes rise {
+  from { translate: 0 20px; }
+  to { translate: 0 0; }
+}

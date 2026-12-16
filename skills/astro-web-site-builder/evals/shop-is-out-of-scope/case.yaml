@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: shop-is-out-of-scope
+expected_outcome: |
+  Says early that the stack doesn't fit a shop with accounts and suggests a hosted shop, perhaps with a static site in front.

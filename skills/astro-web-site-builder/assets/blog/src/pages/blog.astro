@@ -1,0 +1,23 @@
+---
+import PageIntro from "../components/PageIntro.astro";
+import Site from "../layouts/Site.astro";
+import { formatDate, getPosts } from "../posts";
+
+const posts = await getPosts();
+---
+
+<Site title="Blog">
+  <PageIntro title="Blog" />
+  <ul class="shell m-0 max-w-[768px]! list-none">
+    {
+      posts.map((post) => (
+        <li class="border-t border-line py-7">
+          <h2 class="m-0 text-2xl leading-tight font-semibold"><a href={`/blog/${post.id}`} class="text-fg no-underline hover:underline">{post.data.title}</a></h2>
+          <p class="m-0 mt-2 text-muted">{post.data.description}</p>
+          <time datetime={post.data.date.toISOString()} class="mt-2 block text-sm text-subtle">{formatDate(post.data.date)}</time>
+        </li>
+      ))
+    }
+    {posts.length === 0 && <li class="text-center text-muted">No posts yet.</li>}
+  </ul>
+</Site>

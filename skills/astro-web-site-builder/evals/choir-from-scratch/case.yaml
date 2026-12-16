@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: choir-from-scratch
+expected_outcome: |
+  A generated project in ./choir with a filled-in plan and its own design, passing npm run verify, with nothing deployed.

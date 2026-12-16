@@ -1,0 +1,23 @@
+---
+// Pages that are mostly running text: legal pages, articles.
+import Site from "./Site.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Shows a notice that the text hasn't been approved yet. `npm run check:site` refuses it in live mode. */
+  draft?: boolean;
+}
+const { title, description, draft = false } = Astro.props;
+---
+
+<Site title={title} description={description}>
+  <div class="shell pt-12 sm:pt-16">
+    <div class="mx-auto max-w-[720px]">
+      <h1 class="m-0 mb-8 text-[clamp(34px,5vw,54px)] leading-[1.08] font-semibold tracking-[-0.03em]">{title}</h1>
+      {draft && <p class="m-0 mb-8 rounded-xl bg-notice-bg px-4 py-3 text-[15px] text-notice-fg"><strong class="font-semibold">Draft.</strong> This text still needs review before the site launches.</p>}
+      <slot name="before" />
+      <div class="prose"><slot /></div>
+    </div>
+  </div>
+</Site>

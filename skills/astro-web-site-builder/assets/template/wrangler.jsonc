@@ -1,0 +1,36 @@
+// The static Astro build (dist/) behind a small Worker (src/worker/index.ts).
+// Setup and deploys: README.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "__WORKER_NAME__",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-01",
+
+  // The site starts on its workers.dev address only. Adding a route for the real domain
+  // replaces whatever answers there now, so do it when you are ready (README.md, "The domain"):
+  // "routes": [{ "pattern": "www.example.com/*", "zone_name": "example.com" }],
+  "workers_dev": true,
+  "preview_urls": true,
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker runs first on every request, so the preview gate covers static pages too.
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+
+  "vars": {
+    // "preview": the public sees the under-construction page; the site needs the password.
+    // "live": the site is open. See README.md, "Launching".
+    "SITE_MODE": "preview"
+  },
+  // Secrets (never in this file): PREVIEW_PASSWORD, PREVIEW_COOKIE_SECRET. See README.md.
+
+  // At most 5 password attempts a minute from one IP address. The namespace ID must differ
+  // between Workers in one Cloudflare account, or they share a counter.
+  "ratelimits": [{ "name": "LOGIN_LIMITER", "namespace_id": "__RATE_LIMIT_ID__", "simple": { "limit": 5, "period": 60 } }],
+
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  accent?: boolean;
+  class?: string;
+}
+const { title, accent = false, class: extra = "" } = Astro.props;
+---
+
+<div class:list={["panel", accent && "border-accent-line bg-accent-soft", "rise flex min-w-0 flex-col gap-3 p-7 sm:p-8", extra]}>
+  <slot name="top" />
+  <h3 class="m-0 text-[22px] leading-tight font-semibold tracking-[-0.02em]">{title}</h3>
+  <div class="text-base leading-relaxed text-muted"><slot /></div>
+  <slot name="art" />
+</div>

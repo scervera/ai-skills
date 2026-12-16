@@ -1,0 +1,22 @@
+---
+import Chip from "./Chip.astro";
+
+// The top of every inner page: optional label, heading, introduction and optional buttons.
+interface Props {
+  label?: string;
+  title: string;
+  accent?: string;
+  align?: "center" | "left";
+}
+const { label, title, accent, align = "center" } = Astro.props;
+---
+
+<section>
+  <div class:list={["shell flex flex-col gap-6 pt-20 pb-16 sm:pt-24", align === "center" ? "items-center text-center" : "items-start"]}>
+    {label && <Chip>{label}</Chip>}
+    <h1 class="m-0 max-w-4xl text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.045em]">
+      {title}{accent && <> <span class="inline-block text-accent-display">{accent}</span></>}
+    </h1>
+    <div class:list={["flex max-w-2xl flex-col gap-7 text-[19px] leading-relaxed text-muted", align === "center" ? "items-center text-balance" : "items-start"]}><slot /></div>
+  </div>
+</section>

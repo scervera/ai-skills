@@ -1,0 +1,16 @@
+---
+import { render } from "astro:content";
+import Text from "../../layouts/Text.astro";
+import { formatDate, getPosts } from "../../posts";
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Text title={post.data.title} description={post.data.description}>
+  <p slot="before" class="m-0 -mt-4 mb-8 text-subtle"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></p>
+  <Content />
+</Text>

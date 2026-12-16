@@ -1,0 +1,28 @@
+{
+  "name": "__WORKER_NAME__",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "npm run build && wrangler dev",
+    "test": "vitest run",
+    "check:deploy": "WRANGLER_HIDE_BANNER=true wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy",
+    "typecheck": "astro sync && tsc --noEmit -p .",
+    "check:links": "node scripts/check-links.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "check:live": "node scripts/check-deploy.mjs",
+    "verify": "npm run typecheck && npm test && npm run build && npm run check:links && npm run check:site && npm run check:deploy"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}

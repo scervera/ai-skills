@@ -1,0 +1,20 @@
+---
+// The public pre-launch page. While SITE_MODE is "preview", the Worker serves this at "/" to
+// anyone without the preview cookie. It is not reachable at its own path (see src/worker).
+// Everyone can load files from public/brand/ and images Astro builds; other files in public/
+// are behind the password, so don't use them here. Don't link to other pages of the site.
+import Chip from "../components/Chip.astro";
+import Logo from "../components/Logo.astro";
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME } from "../config";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title={`${SITE_NAME}: coming soon`}>
+  <main class="flex min-h-dvh flex-col items-center justify-center gap-7 px-6 py-24 text-center">
+    <Logo />
+    <Chip>Coming soon</Chip>
+    <h1 class="m-0 max-w-3xl text-[clamp(38px,6vw,72px)] leading-[1.02] font-semibold tracking-[-0.04em]">Our new website is on its way.</h1>
+    <p class="m-0 max-w-[580px] text-[19px] leading-relaxed text-muted">{SITE_DESCRIPTION}</p>
+    {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`} class="break-all">{CONTACT_EMAIL}</a>}
+  </main>
+</Base>
