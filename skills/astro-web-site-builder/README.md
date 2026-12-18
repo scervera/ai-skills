@@ -2,8 +2,11 @@
 
 A Claude skill that creates a website on a fixed stack (Astro, Tailwind CSS v4, a Cloudflare Worker with a password preview, GitHub Actions), and guides the user from the first questions to launch.
 
+**New to this?** Start with [GETTING-STARTED.md](GETTING-STARTED.md), a step-by-step guide for people who don't code.
+
 | Path | What it is |
 |---|---|
+| `GETTING-STARTED.md` | A beginner's guide to using the skill with Claude Code |
 | `SKILL.md` | The workflow Claude follows |
 | `references/` | Details it reads when needed: existing sites, design |
 | `assets/template/` | The project every site starts from |

@@ -22,7 +22,7 @@ Each skill is one folder under `skills/` holding a `SKILL.md`. The folder name m
 | `observability` | `/observability` | Logs, errors, uptime, alerts |
 | `ai-features` | `/ai-features` | Building and evaluating LLM features |
 | `transactional-email` | `/transactional-email` | Confirmations, resets, magic links |
-| `astro-web-site-builder` | `/astro-web-site-builder` | New websites, or moving an existing one, on Astro + Cloudflare |
+| `astro-web-site-builder` | `/astro-web-site-builder` | New websites, or moving an existing one, on Astro + Cloudflare. [Beginner's guide](skills/astro-web-site-builder/GETTING-STARTED.md) |
 | `app-screenshots` | `/app-screenshots` | Marketing screenshots and clips of Mac and web apps, dark and light |
 
 ## Install
@@ -36,15 +36,15 @@ for d in skills/*/; do ln -sfn "$PWD/$d" ~/.claude/skills/$(basename "$d"); done
 
 One project only: copy a folder into `<project>/.claude/skills/` and commit it.
 
-Then start (or restart) Claude Code, type `/`, and look for the skill name.
+Claude Code watches the skills folder, so a new skill should appear without a restart. Type `/` and look for the skill name. If it isn't there, run `/reload-skills`.
 
 ## Updating
 
-Edit the `SKILL.md` here, commit, and push. If you installed by copying instead of symlinking, copy the file over again and restart Claude Code.
+Edit the `SKILL.md` here, commit, and push. If you installed by copying instead of symlinking, copy the file over again and run `/reload-skills`.
 
 ## If a skill does not show up
 
 - The path must be exactly `skills/<skill-name>/SKILL.md` (capitals).
 - The file must start with `---` and have both `name:` and `description:` lines.
 - The folder name must match `name:`.
-- Restart Claude Code.
+- Run `/reload-skills`, or restart Claude Code.
