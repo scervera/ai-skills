@@ -2,6 +2,7 @@
 // aren't fetched. Run after `npm run build`; exits 1 if anything is broken.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { srcsetUrls } from "./lib.mjs";
 
 const DIST = "dist";
 /** Paths the Worker answers itself (src/worker/handler.ts). */
@@ -17,23 +18,6 @@ function fileFor(path) {
     if (existsSync(full) && statSync(full).isFile()) return f;
   }
   return null;
-}
-
-/** The addresses in a srcset value. Each is a run without spaces, optionally followed by a size
- *  descriptor (400w, 2x); commas inside an address are kept, as the HTML spec says. */
-function srcsetUrls(value) {
-  const urls = [];
-  let rest = value;
-  for (;;) {
-    const m = rest.match(/^[\s,]*(\S+)/);
-    if (!m) break;
-    rest = rest.slice(m[0].length);
-    let url = m[1];
-    if (url.endsWith(",")) url = url.replace(/,+$/, "");
-    else rest = rest.slice(rest.match(/^[^,]*,?/)[0].length);
-    if (url) urls.push(url);
-  }
-  return urls;
 }
 
 const problems = [];
