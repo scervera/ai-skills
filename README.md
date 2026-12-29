@@ -24,6 +24,7 @@ Each skill is one folder under `skills/` holding a `SKILL.md`. The folder name m
 | `transactional-email` | `/transactional-email` | Confirmations, resets, magic links |
 | `astro-web-site-builder` | `/astro-web-site-builder` | New websites, or moving an existing one, on Astro + Cloudflare. [Beginner's guide](skills/astro-web-site-builder/GETTING-STARTED.md) |
 | `app-screenshots` | `/app-screenshots` | Marketing screenshots and clips of Mac and web apps, dark and light |
+| `app-ui-redesign` | `/app-ui-redesign` | Refine or redesign a working app's interface: audit, HTML mockups, then tested slices |
 
 ## Install
 
